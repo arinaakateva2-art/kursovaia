@@ -4,34 +4,34 @@
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <div class="mb-3">
+        <div class="mb-4">
             <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name"
                    placeholder="Имя"
-                   class="w-full rounded-full px-5 py-2.5 border-none focus:outline-none text-sm"
+                   class="w-full rounded-full px-5 py-3 border-none focus:outline-none text-sm sm:text-base"
                    style="background-color: #F9F3E5; color: #654D43; box-shadow: none;">
             @error('name') <span class="text-xs mt-1 block" style="color: #F9F3E5;">{{ $message }}</span> @enderror
         </div>
 
-        <div class="mb-3">
+        <div class="mb-4">
             <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="username"
                    placeholder="Электронная почта"
-                   class="w-full rounded-full px-5 py-2.5 border-none focus:outline-none text-sm"
+                   class="w-full rounded-full px-5 py-3 border-none focus:outline-none text-sm sm:text-base"
                    style="background-color: #F9F3E5; color: #654D43; box-shadow: none;">
             @error('email') <span class="text-xs mt-1 block" style="color: #F9F3E5;">{{ $message }}</span> @enderror
         </div>
 
-        <div class="mb-3">
+        <div class="mb-4">
             <input id="password" type="password" name="password" required autocomplete="new-password"
                    placeholder="Пароль"
-                   class="w-full rounded-full px-5 py-2.5 border-none focus:outline-none text-sm"
+                   class="w-full rounded-full px-5 py-3 border-none focus:outline-none text-sm sm:text-base"
                    style="background-color: #F9F3E5; color: #654D43; box-shadow: none;">
             @error('password') <span class="text-xs mt-1 block" style="color: #F9F3E5;">{{ $message }}</span> @enderror
         </div>
 
-        <div class="mb-3">
+        <div class="mb-4">
             <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
                    placeholder="Проверка пароля"
-                   class="w-full rounded-full px-5 py-2.5 border-none focus:outline-none text-sm"
+                   class="w-full rounded-full px-5 py-3 border-none focus:outline-none text-sm sm:text-base"
                    style="background-color: #F9F3E5; color: #654D43; box-shadow: none;">
             @error('password_confirmation') <span class="text-xs mt-1 block" style="color: #F9F3E5;">{{ $message }}</span> @enderror
         </div>
@@ -86,12 +86,12 @@
             });
         </script>
 
-        <div class="flex items-center justify-between mt-6">
-            <a class="underline text-xs hover:opacity-80" style="color: #F9F3E5;" href="{{ route('login') }}">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
+            <a class="underline text-sm hover:opacity-80 order-2 sm:order-1" style="color: #F9F3E5;" href="{{ route('login') }}">
                 Уже зарегистрированы?
             </a>
 
-            <button type="submit" class="px-6 py-2 rounded-full text-sm font-bold shadow-sm hover:opacity-90" 
+            <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-full text-sm font-bold shadow-sm hover:opacity-90 order-1 sm:order-2" 
                     style="background-color: #F9F3E5; color: #654D43;">
                 Зарегистрироваться
             </button>

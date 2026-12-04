@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Models\Application; 
 
 // ==========================================
 // 1. ПУБЛИЧНЫЕ МАРШРУТЫ (Доступны всем)
@@ -15,8 +17,10 @@ Route::get('/', [PostController::class, 'index'])->name('posts.index');
 // 2. ЛИЧНЫЙ КАБИНЕТ И ПРОФИЛЬ (Только для авторизованных)
 // ==========================================
 Route::middleware(['auth', 'verified'])->group(function () {
+    // ОБНОВЛЕНО: Теперь передаем заявку в dashboard
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        $myApplication = Application::where('email', auth()->user()->email)->latest()->first();
+        return view('dashboard', compact('myApplication'));
     })->name('dashboard');
 });
 
@@ -52,14 +56,23 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     // Главная страница админки
     Route::get('/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
     
-    // Смена роли пользователя (твой старый маршрут)
+    // Смена роли пользователя
     Route::post('/users/{user}/role', [AdminController::class, 'updateRole'])->name('admin.users.role');
     
-    // НОВЫЙ маршрут для блокировки/разблокировки
+    // Блокировка/разблокировка
     Route::patch('/users/{user}/block', [AdminController::class, 'toggleBlock'])->name('admin.users.block');
 });
+
 Route::get('/my-posts', [PostController::class, 'myPosts'])->name('posts.my');
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
+
+Route::post('/applications', [ApplicationController::class, 'store'])->name('applications.store');
+
+// Группа для админских маршрутов (используем role:admin)
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/applications', [ApplicationController::class, 'index'])->name('admin.applications');
+    Route::patch('/admin/applications/{application}/update', [ApplicationController::class, 'updateStatus'])->name('applications.updateStatus');
+});
 
 // ==========================================
 // 5. АВТОРИЗАЦИЯ (Laravel Breeze/Jetstream)
