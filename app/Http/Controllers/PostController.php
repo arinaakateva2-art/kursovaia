@@ -23,6 +23,7 @@ class PostController extends Controller
         $posts = $query->latest()->get();
         return view('posts.index', compact('posts'));
     }
+
     public function myPosts()
     {
         $posts = Post::with('tags')->where('user_id', Auth::id())->latest()->get();
@@ -96,16 +97,23 @@ class PostController extends Controller
         ]);
 
         $imagePath = $post->image;
+        
         if ($request->hasFile('image')) {
             $imageName = time() . '_' . uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
             $request->file('image')->move(public_path('uploads'), $imageName);
             $imagePath = $imageName;
         }
 
+        $status = $post->status;
+        if ($request->input('action') === 'pending') {
+            $status = 'pending';
+        }
+
         $post->update([
             'title' => $request->title,
             'content' => $request->content,
             'image' => $imagePath,
+            'status' => $status,
         ]);
 
         if ($request->has('tags')) {
@@ -121,7 +129,8 @@ class PostController extends Controller
             $post->tags()->sync($tagIds);
         }
 
-        return redirect()->route('posts.index')->with('success', 'Новость обновлена!');
+        $message = ($status === 'pending') ? 'Новость отправлена на модерацию!' : 'Новость обновлена!';
+        return redirect()->route('posts.my')->with('success', $message);
     }
 
     public function moderation()
@@ -162,6 +171,7 @@ class PostController extends Controller
         $post->delete();
         return back()->with('success', 'Новость удалена!');
     }
+
     public function show(Post $post)
     {
         if ($post->status !== 'published') {

@@ -44,12 +44,18 @@
                         @error('tags') <span class="text-red-500 text-xs sm:text-sm mt-1">{{ $message }}</span> @enderror
                     </div>
 
-                    <div class="flex flex-col sm:flex-row justify-end gap-3 sm:gap-4">
-                        <a href="{{ route('posts.index') }}" class="bg-white text-chocolate px-6 py-3 rounded-full font-bold hover:bg-olive-beige transition text-center text-sm sm:text-base w-full sm:w-auto">
+                    <div class="flex flex-wrap items-center justify-end gap-3 mt-8">
+                        
+                        <a href="{{ route('posts.index') }}" style="background-color: #f1e4e2; color: #654D43; padding: 10px 24px; border-radius: 20px; font-weight: bold; text-decoration: none; transition: 0.3s;" onmouseover="this.style.backgroundColor='#e3cece'" onmouseout="this.style.backgroundColor='#f1e4e2'">
                             Отмена
                         </a>
-                        <button type="submit" class="bg-chocolate text-cream px-6 py-3 rounded-full font-bold hover:bg-opacity-90 transition text-center text-sm sm:text-base w-full sm:w-auto">
+
+                        <button type="submit" name="action" value="save" style="background-color: #654D43; color: white; padding: 10px 24px; border-radius: 20px; font-weight: bold; cursor: pointer; border: none; transition: 0.3s;" onmouseover="this.style.backgroundColor='#4a3b39'" onmouseout="this.style.backgroundColor='#654D43'">
                             Сохранить изменения
+                        </button>
+
+                        <button type="submit" name="action" value="pending" style="background-color: #22c55e; color: white; padding: 10px 24px; border-radius: 20px; font-weight: bold; cursor: pointer; border: none; transition: 0.3s;" onmouseover="this.style.backgroundColor='#16a34a'" onmouseout="this.style.backgroundColor='#22c55e'">
+                            Отправить на модерацию
                         </button>
                     </div>
                 </form>
